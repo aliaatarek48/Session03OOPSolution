@@ -3,16 +3,30 @@
     internal class StudentCard : DiscountCard
     {
         public decimal FlatDiscount { get; }
-        public StudentCard(string ownerName, decimal flatDiscount) : base(ownerName, 0)
+
+        // Rate is 0 because this card does not use percentage logic at all
+        public StudentCard(string ownerName, decimal flatDiscount)
+            : base(ownerName, 0m)
         {
+            if (flatDiscount < 0m)
+                throw new ArgumentOutOfRangeException(
+                    nameof(flatDiscount), "Flat discount cannot be negative.");
+
             FlatDiscount = flatDiscount;
         }
 
-        // Override: completely different logic — flat amount off instead of percentage
         public override decimal ApplyDiscount(decimal price)
         {
-            if (price <= FlatDiscount) return 0; // Can't go negative
+            if (price < 0m)
+                throw new ArgumentOutOfRangeException(nameof(price));
+
+            // A price can never go negative
+            if (price <= FlatDiscount)
+                return 0m;
+
             return price - FlatDiscount;
         }
+
+        public override string Describe() => $"{FlatDiscount} EGP off";
     }
 }

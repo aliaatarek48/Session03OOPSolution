@@ -75,22 +75,31 @@ namespace Session03OOP
             #endregion
 
             #region Discount System 
-
             //decimal originalPrice = 200m;
-            //GoldCard gold = new GoldCard("Ahmed");
+
+            //// One list, mixed card types
+            //DiscountCard[] cards = new DiscountCard[]
+            //{
+            //    new GoldCard("Ahmed"),
+            //    new StudentCard("Sara", 50m)
+            //};
+
             //Console.WriteLine($"  Original price: {originalPrice} EGP");
-            //Console.WriteLine("\n==========================================\n");
-            //Console.WriteLine($"  {gold.OwnerName} (Gold Card - {gold.DiscountRate:P0} off):");
-            //Console.WriteLine($"    Pays: {Checkout(gold, originalPrice)} EGP\n");
+            //Console.WriteLine("==========================================");
 
-            //StudentCard student = new StudentCard("Sara", 50);
-            //Console.WriteLine($"  {student.OwnerName} (Student Card - {student.FlatDiscount} EGP off):");
-            //Console.WriteLine($"    Pays: {Checkout(student, originalPrice)} EGP");
+            //foreach (DiscountCard card in cards)
+            //{
+            //    Console.WriteLine($"  {card.OwnerName} ({card.Describe()}):");
+            //    Console.WriteLine($"    Pays: {Checkout(card, originalPrice)} EGP");
+            //}
 
-
+            //// Edge case: price lower than the flat discount
+            //StudentCard sara = new StudentCard("Sara", 50m);
+            //Console.WriteLine($"Pays: {Checkout(sara, 30m)} EGP");
 
             #endregion
         }
+        // Takes ANY discount card — no idea which type it holds
         public static decimal Checkout(DiscountCard card, decimal price)
         {
             return card.ApplyDiscount(price);
